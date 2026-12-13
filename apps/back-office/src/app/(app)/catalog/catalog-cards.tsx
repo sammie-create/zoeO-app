@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
@@ -34,8 +35,9 @@ export function CatalogCards({ services }: { services: Tables<"services">[] }) {
           return (
             <div key={s.id} className="flex flex-col gap-2.5 rounded-2xl border border-noir-100 p-[22px] hover:border-violet-200">
               {s.image_url && (
-                // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-                <img src={s.image_url} alt="" className="h-[120px] w-full rounded-xl object-cover" />
+                <div className="relative h-[120px] w-full overflow-hidden rounded-xl">
+                  <Image src={s.image_url} alt="" fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
               )}
               <div className="flex items-start justify-between gap-3">
                 <span className="font-display text-[21px]">{s.name}</span>

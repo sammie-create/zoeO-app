@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -209,8 +210,7 @@ export function ShopClient({ products }: { products: Product[] }) {
         {featured && (
           <Link href={`/product/${featured.id}`} className="feat-card">
             {featured.image_url ? (
-              // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-              <img src={featured.image_url} alt="" />
+              <Image src={featured.image_url} alt="" width={72} height={72} />
             ) : (
               <div className="size-[72px] rounded-[10px] bg-noir-700" />
             )}

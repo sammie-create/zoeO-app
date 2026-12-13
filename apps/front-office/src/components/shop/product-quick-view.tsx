@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -42,8 +43,7 @@ export function ProductQuickView({
         <div className="qv">
           <div className="qv__main">
             {product.image_url ? (
-              // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-              <img src={product.image_url} alt={product.name} />
+              <Image src={product.image_url} alt={product.name} fill sizes="(min-width: 640px) 50vw, 100vw" />
             ) : (
               <div className="size-full bg-noir-700 light:bg-noir-100" />
             )}

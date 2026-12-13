@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/shared/icon";
 import { Reveal } from "@/components/shared/reveal";
@@ -27,8 +28,7 @@ export default async function BlogPage() {
             <Link href={`/blog/${first.id}`} className="contents" tabIndex={-1}>
               <figure>
                 {first.image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-                  <img src={first.image_url} alt="" />
+                  <Image src={first.image_url} alt="" fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
                 ) : (
                   <div className="size-full bg-noir-700" />
                 )}
@@ -57,8 +57,7 @@ export default async function BlogPage() {
               <Link href={`/blog/${p.id}`} className="block">
                 <figure>
                   {p.image_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-                    <img src={p.image_url} alt="" />
+                    <Image src={p.image_url} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 100vw" className="object-cover" />
                   ) : (
                     <div className="size-full bg-noir-700" />
                   )}

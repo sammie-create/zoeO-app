@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Icon } from "@/components/shared/icon";
 import { reviewAvatarTone, reviewInitials, type ReviewAvatarTone } from "@/lib/review-utils";
 
@@ -7,6 +8,13 @@ const SIZE = {
   lg: "size-16 text-xl",
   xl: "size-[76px] text-2xl",
 } as const;
+
+const PIXEL_SIZE: Record<keyof typeof SIZE, number> = {
+  sm: 34,
+  md: 44,
+  lg: 64,
+  xl: 76,
+};
 
 const TONE: Record<ReviewAvatarTone, string> = {
   a: "bg-gradient-to-br from-violet-400 to-violet-700 text-white",
@@ -27,11 +35,12 @@ export function ReviewAvatar({
 }) {
   if (photoUrl) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-      <img
+      <Image
         src={photoUrl}
         alt=""
         loading="lazy"
+        width={PIXEL_SIZE[size]}
+        height={PIXEL_SIZE[size]}
         className={`${SIZE[size]} shrink-0 rounded-full object-cover ${className}`}
       />
     );

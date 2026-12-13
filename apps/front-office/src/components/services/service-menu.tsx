@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/shared/icon";
 import { MoneyLabel } from "@/components/shared/money-label";
@@ -15,8 +16,14 @@ export function ServiceMenu({ services }: { services: Service[] }) {
         <Reveal key={s.id} delay={(i % 3) * 90} as="article" className="ed-cell">
           <figure>
             {s.image_url && (
-              // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-              <img src={s.image_url} alt={s.name} style={{ objectPosition: s.object_position }} />
+              <Image
+                src={s.image_url}
+                alt={s.name}
+                fill
+                sizes="(min-width: 1080px) 33vw, 100vw"
+                className="object-cover"
+                style={{ objectPosition: s.object_position }}
+              />
             )}
           </figure>
           <span className="ed-cell__num">

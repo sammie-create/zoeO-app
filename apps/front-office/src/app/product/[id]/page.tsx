@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/shared/icon";
@@ -27,10 +28,15 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   return (
     <main className="mx-auto max-w-[calc(1280px_+_clamp(16px,5vw,80px)*2)] px-[clamp(16px,5vw,80px)] pt-14 pb-20">
       <div className="pd grid grid-cols-1 gap-[clamp(32px,4vw,64px)] lg:grid-cols-[1fr_.93fr]">
-        <div className="aspect-[711/568] overflow-hidden rounded-[18px] bg-noir-800">
+        <div className="relative aspect-[711/568] overflow-hidden rounded-[18px] bg-noir-800">
           {product.image_url ? (
-            // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-            <img src={product.image_url} alt={product.name} className="size-full object-cover" />
+            <Image
+              src={product.image_url}
+              alt={product.name}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           ) : (
             <div className="size-full bg-noir-700" />
           )}

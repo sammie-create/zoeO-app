@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import sanitizeHtml from "sanitize-html";
@@ -29,8 +30,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
         </span>
         <h2>{post.title}</h2>
         {post.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-          <img className="cover" src={post.image_url} alt="" />
+          <div className="cover-wrap">
+            <Image src={post.image_url} alt="" fill sizes="(min-width: 760px) 760px, 100vw" />
+          </div>
         ) : null}
         <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />
       </article>

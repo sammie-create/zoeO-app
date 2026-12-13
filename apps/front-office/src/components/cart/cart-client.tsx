@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/shared/icon";
@@ -117,8 +118,7 @@ export function CartClient({ products }: { products: Product[] }) {
                     <div className="cart-item">
                       <Link href={`/product/${product.id}`}>
                         {product.image_url ? (
-                          // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-                          <img src={product.image_url} alt="" />
+                          <Image src={product.image_url} alt="" width={88} height={88} />
                         ) : (
                           <div className="size-[88px] rounded-xl bg-noir-700" />
                         )}

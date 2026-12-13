@@ -2,11 +2,12 @@ import type { createClient as createBrowserClient } from "@zoeallure/supabase/cl
 
 type SupabaseClient = ReturnType<typeof createBrowserClient>;
 
-export const MAX_UPLOAD_IMAGE_BYTES = 5 * 1024 * 1024;
+export const MAX_UPLOAD_IMAGE_BYTES = 2 * 1024 * 1024;
+export const MAX_UPLOAD_PROOF_BYTES = 5 * 1024 * 1024;
 
 export function validateUploadImage(file: File): string | null {
   if (!file.type.startsWith("image/")) return "Please choose an image file.";
-  if (file.size > MAX_UPLOAD_IMAGE_BYTES) return "Image must be under 5MB.";
+  if (file.size > MAX_UPLOAD_IMAGE_BYTES) return "Image must be under 2MB.";
   return null;
 }
 
@@ -15,7 +16,7 @@ export function validateUploadProof(file: File): string | null {
   if (!file.type.startsWith("image/") && file.type !== "application/pdf") {
     return "Please choose an image or PDF file.";
   }
-  if (file.size > MAX_UPLOAD_IMAGE_BYTES) return "File must be under 5MB.";
+  if (file.size > MAX_UPLOAD_PROOF_BYTES) return "File must be under 5MB.";
   return null;
 }
 

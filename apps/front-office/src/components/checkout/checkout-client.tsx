@@ -1,6 +1,7 @@
 "use client";
 
 import { createClient as createBrowserClient } from "@zoeallure/supabase/client";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent } from "react";
@@ -352,8 +353,7 @@ export function CheckoutClient({
               <div key={item.id} className="mini-line">
                 <span className="thumb">
                   {product.image_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-                    <img src={product.image_url} alt="" />
+                    <Image src={product.image_url} alt="" width={56} height={56} />
                   ) : (
                     <div className="size-14 rounded-[10px] bg-noir-700" />
                   )}

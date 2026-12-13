@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { AddToCartButton } from "@/components/shared/add-to-cart-button";
 import { Reveal } from "@/components/shared/reveal";
@@ -38,11 +39,12 @@ export function Bestsellers({ products }: { products: Product[] }) {
                 className="group relative block aspect-[335/523] overflow-hidden rounded-[22px] shadow-[0_20px_50px_-24px_rgba(0,0,0,.6)] transition-[transform,box-shadow] duration-[420ms] ease-[var(--ease)] max-[560px]:aspect-[4/5] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-24px_rgba(0,0,0,.8)]"
               >
                 {p.image_url && (
-                  // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-                  <img
+                  <Image
                     src={p.image_url}
                     alt={p.name}
-                    className="absolute inset-0 size-full object-cover transition-transform duration-1000 ease-[var(--ease)] group-hover:scale-[1.06]"
+                    fill
+                    sizes="(min-width: 1080px) 25vw, (min-width: 560px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-1000 ease-[var(--ease)] group-hover:scale-[1.06]"
                   />
                 )}
                 <div

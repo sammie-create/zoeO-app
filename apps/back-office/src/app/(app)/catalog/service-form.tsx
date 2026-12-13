@@ -145,7 +145,7 @@ export function ServiceForm({ service }: { service?: Tables<"services"> }) {
             className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-noir-400"
           >
             <span className="text-[13px] font-bold">Add a photo</span>
-            <span className="text-[11.5px]">PNG or JPG, up to 5MB</span>
+            <span className="text-[11.5px]">PNG or JPG, up to 2MB</span>
           </button>
         )}
       </div>

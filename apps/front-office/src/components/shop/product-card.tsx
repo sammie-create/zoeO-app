@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { toast } from "sonner";
@@ -43,8 +44,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           }}
         >
           {product.image_url ? (
-            // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-            <img src={product.image_url} alt={product.name} />
+            <Image src={product.image_url} alt={product.name} fill sizes="(min-width: 640px) 25vw, 50vw" />
           ) : (
             <div className="size-full bg-noir-700 light:bg-noir-100" />
           )}
