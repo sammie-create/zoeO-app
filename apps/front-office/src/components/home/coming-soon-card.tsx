@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Icon } from "@/components/shared/icon";
 import { MoneyLabel } from "@/components/shared/money-label";
@@ -25,11 +26,12 @@ export function ComingSoonCard({ product: p }: { product: Product }) {
         }}
       >
         {p.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-          <img
+          <Image
             src={p.image_url}
             alt={p.name}
-            className="absolute inset-0 size-full object-cover transition-transform duration-1000 ease-[var(--ease)] group-hover:scale-[1.06]"
+            fill
+            sizes="(min-width: 1080px) 25vw, (min-width: 560px) 50vw, 100vw"
+            className="object-cover transition-transform duration-1000 ease-[var(--ease)] group-hover:scale-[1.06]"
             style={{ filter: "saturate(.75) brightness(.85)" }}
           />
         ) : (

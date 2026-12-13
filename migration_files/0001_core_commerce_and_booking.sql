@@ -214,14 +214,14 @@ alter table bookings enable row level security;
 -- Anyone on staff can see the roster; only the owner can add,
 -- promote/demote, or remove staff — closes the self-promotion hole.
 create policy "Staff can view roles" on staff_roles for select using (is_staff());
-create policy "Owner manages roles" on staff_roles for insert with check (is_owner());
-create policy "Owner manages roles" on staff_roles for update using (is_owner());
-create policy "Owner manages roles" on staff_roles for delete using (is_owner());
+create policy "Owner manages roles (insert)" on staff_roles for insert with check (is_owner());
+create policy "Owner manages roles (update)" on staff_roles for update using (is_owner());
+create policy "Owner manages roles (delete)" on staff_roles for delete using (is_owner());
 
 create policy "Staff can view profiles" on staff_profiles for select using (is_staff());
-create policy "Owner manages profiles" on staff_profiles for insert with check (is_owner());
-create policy "Owner manages profiles" on staff_profiles for update using (is_owner());
-create policy "Owner manages profiles" on staff_profiles for delete using (is_owner());
+create policy "Owner manages profiles (insert)" on staff_profiles for insert with check (is_owner());
+create policy "Owner manages profiles (update)" on staff_profiles for update using (is_owner());
+create policy "Owner manages profiles (delete)" on staff_profiles for delete using (is_owner());
 
 create policy "Staff full access" on customer_profiles for all using (is_staff());
 create policy "Staff full access" on products for all using (is_staff());

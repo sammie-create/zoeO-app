@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/shared/icon";
@@ -56,11 +57,12 @@ export function ServicesTestimonials({ testimonials }: { testimonials: Testimoni
         {testimonials.map(
           (t, i) =>
             t.photo_url && (
-              // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-              <img
+              <Image
                 key={t.id}
                 src={t.photo_url}
                 alt={t.customer_name}
+                fill
+                sizes="(min-width: 1080px) 50vw, 100vw"
                 className={i === active ? "is-active" : ""}
                 style={{ objectPosition: `${t.photo_pos_x}% ${t.photo_pos_y}%` }}
               />

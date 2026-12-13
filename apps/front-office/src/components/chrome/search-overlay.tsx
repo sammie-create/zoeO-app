@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/shared/icon";
@@ -106,8 +107,7 @@ export function SearchOverlay({ products, services }: { products: Product[]; ser
                   className="flex items-center gap-3.5 rounded-xl p-2.5 hover:bg-white/6 light:hover:bg-noir-900/6"
                 >
                   {p.image_url && (
-                    // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-                    <img src={p.image_url} alt="" className="size-14 rounded-lg object-cover" />
+                    <Image src={p.image_url} alt="" width={56} height={56} className="size-14 rounded-lg object-cover" />
                   )}
                   <div>
                     <p className="font-display text-base">{p.name}</p>
@@ -122,8 +122,7 @@ export function SearchOverlay({ products, services }: { products: Product[]; ser
                   className="flex items-center gap-3.5 rounded-xl p-2.5 hover:bg-white/6 light:hover:bg-noir-900/6"
                 >
                   {s.image_url && (
-                    // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-                    <img src={s.image_url} alt="" className="size-14 rounded-lg object-cover" />
+                    <Image src={s.image_url} alt="" width={56} height={56} className="size-14 rounded-lg object-cover" />
                   )}
                   <div>
                     <p className="font-display text-base">{s.name}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -44,8 +45,7 @@ export function ProductRow({ product, index = 0 }: { product: Product; index?: n
           }}
         >
           {product.image_url ? (
-            // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL, no next/image loader configured
-            <img src={product.image_url} alt={product.name} />
+            <Image src={product.image_url} alt={product.name} fill sizes="120px" />
           ) : (
             <div className="size-full bg-noir-700 light:bg-noir-100" />
           )}

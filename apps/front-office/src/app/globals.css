@@ -1417,6 +1417,7 @@ html.theme-anim *::after {
   gap: clamp(24px, 3.6vw, 56px);
 }
 .qv__main {
+  position: relative;
   border-radius: 16px;
   overflow: hidden;
   aspect-ratio: 1;
@@ -1593,7 +1594,8 @@ html.theme-anim *::after {
 
 .crumbs {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   align-items: center;
   font-size: 13px;
   font-weight: 600;
@@ -3762,6 +3764,7 @@ html.theme-anim *::after {
   border-right: 0;
 }
 .ed-cell figure {
+  position: relative;
   aspect-ratio: 1;
   overflow: hidden;
   margin-bottom: 24px;
@@ -4846,6 +4849,7 @@ html.theme-anim *::after {
   cursor: pointer;
 }
 .post figure {
+  position: relative;
   border-radius: 18px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
@@ -4881,12 +4885,16 @@ html.theme-anim *::after {
 [data-theme="light"] .post p {
   color: var(--color-noir-600);
 }
-.article img.cover {
+.article .cover-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 8;
-  object-fit: cover;
   border-radius: 16px;
+  overflow: hidden;
   margin: 20px 0 28px;
+}
+.article .cover-wrap img {
+  object-fit: cover;
 }
 .article h2 {
   font-family: var(--font-display);
@@ -5004,10 +5012,12 @@ html.theme-anim *::after {
 .policy-side {
   position: sticky;
   top: 110px;
+  min-width: 0;
 }
 .policy-nav {
   display: grid;
   gap: 2px;
+  min-width: 0;
 }
 .policy-nav span {
   font-size: 12px;
@@ -5043,6 +5053,7 @@ html.theme-anim *::after {
 
 .policy-body {
   max-width: 760px;
+  min-width: 0;
 }
 .policy-toc {
   display: flex;

@@ -166,7 +166,7 @@ export function ProductForm({
               </span>
               <span className="text-[12.5px] font-bold text-noir-600">{LINE_META[category].line}</span>
               <span className="text-[11.5px] font-semibold text-violet-500">Click to add a photo</span>
-              <span className="text-[10.5px] text-noir-400">JPG or PNG, up to 5MB</span>
+              <span className="text-[10.5px] text-noir-400">JPG or PNG, up to 2MB</span>
             </button>
           )}
         </div>

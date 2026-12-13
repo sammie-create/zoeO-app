@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -71,8 +72,7 @@ export function ReviewsGrid({
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   {r.photo_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage URL
-                    <img src={r.photo_url} alt="" className="h-9 w-9 flex-none rounded-full object-cover" />
+                    <Image src={r.photo_url} alt="" width={36} height={36} className="h-9 w-9 flex-none rounded-full object-cover" />
                   ) : (
                     <span
                       className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-xs font-extrabold"
