@@ -32,6 +32,7 @@ export function CheckoutClient({
   const [phone, setPhone] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [fulfilment, setFulfilment] = useState<"delivery" | "pickup">("delivery");
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("Lagos");
   const [state, setState] = useState("Lagos");
@@ -87,7 +88,7 @@ export function CheckoutClient({
   }
 
   const subtotal = rows.reduce((s, r) => s + r.product.price * r.item.qty, 0);
-  const shipping = subtotal >= 50000 ? 0 : state === "Lagos" ? 2500 : 4500;
+  const shipping = fulfilment === "pickup" ? 0 : subtotal >= 50000 ? 0 : state === "Lagos" ? 2500 : 4500;
   const total = subtotal + shipping;
 
   async function handleSubmit(e: FormEvent) {
@@ -99,8 +100,10 @@ export function CheckoutClient({
     if (phone.replace(/\D/g, "").length < 7) next.add("phone");
     if (!firstName.trim()) next.add("firstName");
     if (!lastName.trim()) next.add("lastName");
-    if (!address.trim()) next.add("address");
-    if (!city.trim()) next.add("city");
+    if (fulfilment === "delivery") {
+      if (!address.trim()) next.add("address");
+      if (!city.trim()) next.add("city");
+    }
     if (!proofUrl) next.add("proof");
     setInvalid(next);
     if (next.size > 0) return;
@@ -111,14 +114,15 @@ export function CheckoutClient({
         name: `${firstName} ${lastName}`.trim(),
         phone,
         email,
-        fulfilmentType: "delivery",
-        fulfilmentDetail: `${city}, ${state}`,
-        address,
+        fulfilmentType: fulfilment,
+        fulfilmentDetail: fulfilment === "pickup" ? "Ikeja" : `${city}, ${state}`,
+        address: fulfilment === "pickup" ? null : address,
         items: rows.map((r) => ({ id: r.product.id, qty: r.item.qty })),
         paymentProofUrl: proofUrl,
       });
       clear();
-      router.push(`/checkout/confirmation?ref=${order.ref}&pay=${encodeURIComponent(pay)}&total=${total}&mode=ship&email=${encodeURIComponent(email)}`);
+      const mode = fulfilment === "pickup" ? "pickup" : "ship";
+      router.push(`/checkout/confirmation?ref=${order.ref}&pay=${encodeURIComponent(pay)}&total=${total}&mode=${mode}&email=${encodeURIComponent(email)}`);
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : "Something went wrong placing your order.");
       setSubmitting(false);
@@ -193,21 +197,18 @@ export function CheckoutClient({
             <Reveal as="fieldset" delay={80} className="mb-9 border-0 p-0">
               <h2>Delivery</h2>
               <div className="seg mb-1" role="radiogroup">
-                <button type="button" className="is-active">
+                <button type="button" className={fulfilment === "delivery" ? "is-active" : ""} onClick={() => setFulfilment("delivery")}>
                   Ship to me
                 </button>
-                <button
-                  type="button"
-                  disabled
-                  className="relative cursor-not-allowed opacity-50"
-                  title="Pickup isn't available yet"
-                >
+                <button type="button" className={fulfilment === "pickup" ? "is-active" : ""} onClick={() => setFulfilment("pickup")}>
                   Pick up in Ikeja
-                  <span className="absolute top-1 right-1.5 rounded-full bg-violet-500 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-white uppercase">
-                    Soon
-                  </span>
                 </button>
               </div>
+              {fulfilment === "pickup" ? (
+                <p className="mt-3.5 text-[13.5px] text-noir-400 light:text-noir-600">
+                  Pickup in Ikeja is available every Wednesday. We&apos;ll message you when your order is ready.
+                </p>
+              ) : (
               <div className="grid gap-4 pt-4">
                   <div className={`field ${invalid.has("address") ? "is-invalid" : ""}`}>
                     <label htmlFor="co-addr">Address</label>
@@ -240,6 +241,7 @@ export function CheckoutClient({
                     </div>
                   </div>
                 </div>
+              )}
             </Reveal>
 
             <Reveal as="fieldset" delay={160} className="mb-9 border-0 p-0">
